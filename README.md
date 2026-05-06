@@ -45,9 +45,7 @@
 
 ## 4. Diagrama de Classes
 
-![Diagrama de Classes](docs/diagrama-classes.puml)
-
-> O arquivo `.puml` está em `docs/diagrama-classes.puml`. Abrir com PlantUML para renderizar.
+![Diagrama de Classes](docs/diagrama-classes.png)
 
 ## 5. Como executar
 
