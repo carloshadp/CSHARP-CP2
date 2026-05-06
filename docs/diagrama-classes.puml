@@ -1,0 +1,86 @@
+@startuml diagrama-classes
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+
+abstract class Cliente {
+  +Id : int
+  +Nome : string
+  +Email : string
+  +Telefone : string
+  +AgenciaId : int
+}
+
+class PessoaFisica {
+  +Cpf : string
+  +DataNascimento : DateTime
+}
+
+class PessoaJuridica {
+  +Cnpj : string
+  +RazaoSocial : string
+}
+
+class Agencia {
+  +Id : int
+  +Nome : string
+  +Numero : string
+  +Cidade : string
+}
+
+abstract class Produto {
+  +Id : int
+  +Nome : string
+  +Descricao : string
+}
+
+class Emprestimo {
+  +ValorMinimo : decimal
+  +ValorMaximo : decimal
+  +PrazoMesesMaximo : int
+  +CalcularTaxaJuros(score: int) : decimal
+}
+
+class MaquinaDeCartao {
+  +Modelo : string
+  +CalcularTaxaMdr(volume: decimal) : decimal
+}
+
+class ReceberSalario {
+  +EmpresaConveniada : string
+  +SalarioMinimo : decimal
+}
+
+class Contratacao {
+  +Id : int
+  +ClienteId : int
+  +ProdutoId : int
+  +Status : StatusContratacao
+  +DataSolicitacao : DateTime
+  +DataProcessamento : DateTime?
+  +Observacao : string?
+  +ScoreCreditoInformado : int?
+  +ValorSolicitado : decimal?
+  +PrazoMeses : int?
+  +TaxaJurosAplicada : decimal?
+  +VolumeMensalEstimado : decimal?
+  +TaxaMdrAplicada : decimal?
+}
+
+enum StatusContratacao {
+  Pendente
+  Aprovada
+  Reprovada
+}
+
+Cliente <|-- PessoaFisica
+Cliente <|-- PessoaJuridica
+Produto <|-- Emprestimo
+Produto <|-- MaquinaDeCartao
+Produto <|-- ReceberSalario
+
+Agencia "1" o-- "N" Cliente : possui
+Cliente "1" o-- "N" Contratacao : solicita
+Produto "1" o-- "N" Contratacao : referencia
+Contratacao --> StatusContratacao
+
+@enduml
